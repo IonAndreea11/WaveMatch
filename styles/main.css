@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+:root {
+  --bg-main: #0b1220;
+  --bg-gradient-start: #0b1220;
+  --bg-gradient-end: #16213e;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.15);
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --success: #4ade80;
+  --error: #f87171;
+  --circle-color: #7c3aed;
+  --circle-color-hover: #a78bfa;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--bg-gradient-start),
+    var(--bg-gradient-end)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+#orb-root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--card-border);
+  z-index: 1;
+}
+
+h1 {
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+button {
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  padding: 0.8rem;
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: var(--accent);
+  color: var(--bg-main);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.result {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.result.success {
+  color: var(--success);
+}
+
+.result.error {
+  color: var(--error);
+}
+
+.hidden {
+  display: none;
+}
